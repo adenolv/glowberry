@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glowberry · Connect TikTok</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>Glowberry</h1>
+<div id="ok" hidden>
+<p>TikTok connected. Copy this code and paste it into the Glowberry terminal window:</p>
+<p><code id="code" style="font-size:1.1em;word-break:break-all"></code></p>
+<p><button id="copy">Copy code</button> <span id="copied" hidden>Copied ✓</span></p>
+<p>The code works once and expires in a few minutes. You can close this page after pasting.</p>
+</div>
+<div id="err" hidden><p>TikTok didn't send a code: <span id="why"></span>. Go back to the terminal and try again.</p></div>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get("code")) {
+  document.getElementById("ok").hidden = false;
+  document.getElementById("code").textContent = q.get("code");
+  document.getElementById("copy").onclick = () => navigator.clipboard.writeText(q.get("code"))
+    .then(() => document.getElementById("copied").hidden = false);
+} else {
+  document.getElementById("err").hidden = false;
+  document.getElementById("why").textContent = q.get("error_description") || q.get("error") || "no code in the link";
+}
+</script>
+<p><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+</body></html>
